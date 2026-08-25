@@ -62,6 +62,25 @@
             Console.WriteLine("--Detailed Report--");
             firstCatalog.PrintReport(catalog, p => Console.WriteLine($"[{p.Category}] {p.Name} | Price: ${p.Price} | Stock:{p.Stock}"));
 
+            Console.WriteLine();
+            Console.WriteLine("--Summary List--");
+
+            List <string> list = firstCatalog.TransformProducts(catalog, p => $"{p.Name} (${p.Price})");
+            foreach (string product in list)
+            { Console.WriteLine(product); }
+
+
+            Console.WriteLine();
+            Console.WriteLine("--Price Label--");
+            List<string> price_list = firstCatalog.TransformProducts(catalog,firstCatalog.transformPrice);
+            foreach (string product in price_list)
+            { Console.WriteLine(product); }
+
+
+
+
+
+
 
         }
     }

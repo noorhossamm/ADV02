@@ -30,6 +30,26 @@ namespace ADV02
             }
 
         }
+        public List<string> TransformProducts(List<Product> products,Func<Product, string> TransformDelegate)
+        {
+            List<string> result = new List<string>();
+
+            foreach (Product p in products)
+            {
+                result.Add(TransformDelegate.Invoke(p));
+            }
+
+            return result;
+        }
+
+       public string transformPrice(Product p)
+        {
+            if (p.Price > 100)
+                return $"{p.Name }: Expensive!";
+            else
+                return $"{p.Name}: Affordable";
+        }
+
 
     }
 }
