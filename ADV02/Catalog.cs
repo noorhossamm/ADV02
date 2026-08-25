@@ -22,5 +22,14 @@ namespace ADV02
 
         }
 
+        public void PrintReport(List<Product>products , Action<Product> ProductReportDelegate)
+        {
+            foreach (Product p in products)
+            {
+                ProductReportDelegate.Invoke(p);
+            }
+
+        }
+
     }
 }

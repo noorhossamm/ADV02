@@ -53,6 +53,16 @@
                 Console.WriteLine(product.ToString());
             }
 
+            Console.WriteLine();
+            Console.WriteLine("--Short Report--");
+            firstCatalog.PrintReport(catalog, p => Console.WriteLine($"{p.Name} -- ${p.Price}"));
+
+
+            Console.WriteLine();
+            Console.WriteLine("--Detailed Report--");
+            firstCatalog.PrintReport(catalog, p => Console.WriteLine($"[{p.Category}] {p.Name} | Price: ${p.Price} | Stock:{p.Stock}"));
+
+
         }
     }
 }
