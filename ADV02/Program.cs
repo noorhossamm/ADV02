@@ -77,6 +77,17 @@
             { Console.WriteLine(product); }
 
 
+            Console.WriteLine();
+            Console.WriteLine("--Low Stock Alert--");
+            List<Product> LowStock_products = firstCatalog.FilterProducts(catalog, p => p.Stock < 20);
+            foreach (Product p in LowStock_products)
+            { 
+                Console.WriteLine($"[LOW STOCK] {p.Name}: only {p.Stock} left!"); 
+            }
+
+
+
+
 
 
 
